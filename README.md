@@ -1,42 +1,41 @@
-# Snap-It: Simple On-Demand Snapper Snapshots
+# Snap-It
 
-![alt text](images/snapit.png)
+Manage BTRFS snapshots via `snapper` and `btrfs` from Claude Code — create, list, diff, rollback, and prune subvolume snapshots.
 
+Originally a PyQt6 GUI wrapper around `snapper`; rebuilt as a Claude Code plugin so the same operations are driven through chat instead of a tray icon.
 
-## Operation
+## Skills
 
-Choose an identifiable name for your on-demand snapshot:
+- `list-subvolumes` — list BTRFS subvolumes and which are snapper-managed
+- `create-snapshot` — take a snapshot (snapper, with `btrfs subvolume snapshot` fallback)
+- `list-snapshots` — list existing snapshots for a snapper config
+- `diff-snapshot` — show file-level changes between two snapshots or vs. the live FS
+- `rollback-snapshot` — revert a subvolume to a prior snapshot (dry-run by default)
+- `prune-snapshots` — delete old snapshots by count, age, or tag
+- `pre-change-snapshot` — take a `pre` snapshot and return the ID for later post-pairing
+- `setup-snapper-config` — bootstrap snapper for a new subvolume
 
-![alt text](screenshots/1.png)
+## Commands
 
-Once created, you'll get a notification:
+- `/snap [description]` — quick snapshot via the `root` config
+- `/snap-before <command>` — pre-snapshot, run command, post-snapshot, summarise the diff
 
-![alt text](screenshots/2.png)
+## Requirements
 
-Your snapshot should be right there:
+- BTRFS root or target mount
+- `snapper` and `btrfs-progs` (`sudo apt install snapper btrfs-progs` on Ubuntu/Debian)
+- `sudo` access — all operations require root
 
- ![alt text](screenshots/3.png)
- 
- 
-## Author
+## Installation
 
-Daniel Rosehill  
-(public at danielrosehill dot com)
+```bash
+# Always-available (user scope):
+claude plugins install snap-it@danielrosehill
 
-## Licensing
+# Or per-project:
+claude plugins install snap-it@danielrosehill --scope project
+```
 
-This repository is licensed under CC-BY-4.0 (Attribution 4.0 International) 
-[License](https://creativecommons.org/licenses/by/4.0/)
+## Licence
 
-### Summary of the License
-The Creative Commons Attribution 4.0 International (CC BY 4.0) license allows others to:
-- **Share**: Copy and redistribute the material in any medium or format.
-- **Adapt**: Remix, transform, and build upon the material for any purpose, even commercially.
-
-The licensor cannot revoke these freedoms as long as you follow the license terms.
-
-#### License Terms
-- **Attribution**: You must give appropriate credit, provide a link to the license, and indicate if changes were made. You may do so in any reasonable manner, but not in any way that suggests the licensor endorses you or your use.
-- **No additional restrictions**: You may not apply legal terms or technological measures that legally restrict others from doing anything the license permits.
-
-For the full legal code, please visit the [Creative Commons website](https://creativecommons.org/licenses/by/4.0/legalcode).
+MIT — see `LICENSE`.

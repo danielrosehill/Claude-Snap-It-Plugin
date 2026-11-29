@@ -39,3 +39,8 @@ claude plugins install snap-it@danielrosehill --scope project
 ## Licence
 
 MIT — see `LICENSE`.
+
+## Complementary plugins
+
+- [`backup-planner`](https://github.com/danielrosehill/Claude-Backup-Planner-Plugin): Plan, document, and implement a backup and data-protection strategy for the current project — from architecture…
+- [`system-recovery-mode`](https://github.com/danielrosehill/Claude-System-Recovery-Mode): AI-assisted Linux system recovery — slash commands and agents (diagnose, logs, network, disk, services, packages) for…

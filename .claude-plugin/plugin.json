@@ -1,6 +1,6 @@
 {
   "name": "snap-it",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Manage BTRFS snapshots via snapper and btrfs from Claude Code — create, list, diff, rollback, and prune subvolume snapshots.",
   "author": {
     "name": "Daniel Rosehill",
